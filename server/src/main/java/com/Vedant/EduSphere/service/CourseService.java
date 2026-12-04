@@ -10,6 +10,8 @@ import java.util.*;
 @Service
 public class CourseService {
 
+	private static final List<String> VALID_STATUS = List.of("Upcoming", "Active", "Inactive");
+
 	private CourseRepository repo;
 	public CourseService(CourseRepository repo){
 		this.repo=repo;
@@ -17,7 +19,11 @@ public class CourseService {
 	
 	public String addCourse(Course c){
 		String msg ="";
-		
+
+		if(c.getStatus() == null || !VALID_STATUS.contains(c.getStatus())){
+			return "Error: Status must be Upcoming, Active or Inactive!";
+		}
+
 		if(repo.existsByCourseCode(c.getCourseCode())){
 			return "Error: Course code '" + c.getCourseCode() + "' already exists!";
 		}
@@ -44,6 +50,11 @@ public class CourseService {
 
 	public String updateCourse(Course c){
 		String msg ="";
+
+		if(c.getStatus() == null || !VALID_STATUS.contains(c.getStatus())){
+			return "Error: Status must be Upcoming, Active or Inactive!";
+		}
+
 		if(c.getId() == null || !repo.existsById(c.getId())){
 			return "Course Id " + (c.getId() == null ? "not provided" : c.getId() + " does not exist");  
 		}

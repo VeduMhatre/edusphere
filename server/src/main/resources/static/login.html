@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+  <h1>EduSphere</h1>
+  <p class="subtitle">Login to your account</p>
+
+  <form id="loginForm" novalidate>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="username">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Your password" autocomplete="current-password">
+    </div>
+
+    <p class="form-error" id="authError"></p>
+
+    <button type="submit" id="authBtn">Login</button>
+  </form>
+
+  <p class="auth-footer">New student? <a href="register.html">Create an account</a></p>
+  <p class="auth-note">Teachers: use the account created for you by the admin.</p>
+</div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

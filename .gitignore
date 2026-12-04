@@ -1,2 +1,5 @@
 /.env
 /server/src/main/resources/application-local.properties
+.idea/
+**/.env
+*.env
